@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textColorHint="@android:color/darker_gray"
+    android:hint="@string/hint_terminal_toolbar_text_input"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/terminal_toolbar_text_input"
     android:layout_width="match_parent"
@@ -13,4 +15,5 @@
     android:paddingTop="0dp"
     android:textCursorDrawable="@null"
     android:paddingBottom="0dp"
+
     tools:ignore="LabelFor" />
