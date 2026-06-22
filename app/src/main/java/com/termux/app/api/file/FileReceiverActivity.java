@@ -213,6 +213,12 @@ public class FileReceiverActivity extends AppCompatActivity {
 
         try {
             final File outFile = new File(receiveDir, attachmentFileName);
+            final String receiveDirCanonicalPath = receiveDir.getCanonicalPath();
+            final String outFileCanonicalPath = outFile.getCanonicalPath();
+            if (!outFileCanonicalPath.startsWith(receiveDirCanonicalPath + "/")) {
+                showErrorDialogAndQuit("Path traversal detected.");
+                return null;
+            }
             try (FileOutputStream f = new FileOutputStream(outFile)) {
                 byte[] buffer = new byte[4096];
                 int readBytes;

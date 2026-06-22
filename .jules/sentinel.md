@@ -1,0 +1,4 @@
+## 2024-05-18 - Path Traversal in FileReceiverActivity
+**Vulnerability:** The app receives files from other apps via Intents. The `FileReceiverActivity` takes the filename from the Intent and uses it directly to save the file into the `downloads` directory. A malicious app could send an Intent with a filename like `../../../data/data/com.termux/shared_prefs/termux.xml` to overwrite internal Termux files.
+**Learning:** Never trust the filename provided by an external source via Intents. Always validate that the final file path is within the expected directory.
+**Prevention:** Resolve both the destination directory and the intended output file to their canonical paths. Check that the output file's canonical path strictly starts with the destination directory's canonical path plus a path separator.
