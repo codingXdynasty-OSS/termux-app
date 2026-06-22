@@ -92,6 +92,10 @@ public final class TerminalRow {
     public int findStartOfColumn(int column) {
         if (column == mColumns) return getSpaceUsed();
 
+        if (!mHasNonOneWidthOrSurrogateChars) {
+            return column;
+        }
+
         int currentColumn = 0;
         int currentCharIndex = 0;
         while (true) { // 0<2 1 < 2
@@ -128,6 +132,10 @@ public final class TerminalRow {
     }
 
     private boolean wideDisplayCharacterStartingAt(int column) {
+        if (!mHasNonOneWidthOrSurrogateChars) {
+            return false;
+        }
+
         for (int currentCharIndex = 0, currentColumn = 0; currentCharIndex < mSpaceUsed; ) {
             char c = mText[currentCharIndex++];
             int codePoint = Character.isHighSurrogate(c) ? Character.toCodePoint(c, mText[currentCharIndex++]) : c;

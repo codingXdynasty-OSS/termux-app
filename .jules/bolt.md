@@ -1,0 +1,3 @@
+## 2024-06-22 - TerminalRow Column Lookups Fast Path
+**Learning:** In terminal emulators, most text consists of 1-column wide ASCII characters. The `TerminalRow` class already tracks whether a row contains wide characters or surrogates via the `mHasNonOneWidthOrSurrogateChars` flag. However, methods like `findStartOfColumn` and `wideDisplayCharacterStartingAt` were previously iterating through the entire line character-by-character to calculate widths, regardless of this flag.
+**Action:** Always check existing class state/flags that indicate the presence of complex data before executing O(N) operations. If the data is simple, utilize an O(1) fast path.
