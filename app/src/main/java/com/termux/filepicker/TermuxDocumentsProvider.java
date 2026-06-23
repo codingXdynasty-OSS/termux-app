@@ -171,7 +171,7 @@ public class TermuxDocumentsProvider extends DocumentsProvider {
             // through the whole SD card).
             boolean isInsideHome;
             try {
-                isInsideHome = file.getCanonicalPath().startsWith(TermuxConstants.TERMUX_HOME_DIR_PATH);
+                isInsideHome = com.termux.shared.file.FileUtils.isPathInDirPath(file.getCanonicalPath(), TermuxConstants.TERMUX_HOME_DIR_PATH, false);
             } catch (IOException e) {
                 isInsideHome = true;
             }
