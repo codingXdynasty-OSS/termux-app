@@ -1977,8 +1977,20 @@ public class FileUtils {
      * @return Returns {@code true} if string exactly matches a permission string, otherwise {@code false}.
      */
     public static boolean isValidPermissionString(final String string) {
-        if (string == null || string.isEmpty()) return false;
-        return Pattern.compile("^([r-])[w-][x-]$", 0).matcher(string).matches();
+        // Optimized: Avoid compiling regex on every call. Simple character checking
+        // is significantly faster and creates no object allocations.
+        if (string == null || string.length() != 3) return false;
+
+        char r = string.charAt(0);
+        if (r != 'r' && r != '-') return false;
+
+        char w = string.charAt(1);
+        if (w != 'w' && w != '-') return false;
+
+        char x = string.charAt(2);
+        if (x != 'x' && x != '-') return false;
+
+        return true;
     }
 
 
