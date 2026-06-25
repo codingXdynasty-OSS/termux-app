@@ -13,4 +13,6 @@
     android:paddingTop="0dp"
     android:textCursorDrawable="@null"
     android:paddingBottom="0dp"
-    tools:ignore="LabelFor" />
+    android:hint="@string/terminal_input_hint"
+    android:textColorHint="?android:attr/textColorHint"
+    />

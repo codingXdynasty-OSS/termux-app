@@ -41,6 +41,9 @@
 
 
 
+    <!-- Terminal Toolbar -->
+    <string name="terminal_input_hint">Terminal input</string>
+
     <!-- Terminal Sidebar and Shortcuts -->
     <string name="action_new_session">New session</string>
     <string name="action_new_session_failsafe">Failsafe</string>
