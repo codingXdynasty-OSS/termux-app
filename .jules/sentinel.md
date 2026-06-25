@@ -1,0 +1,4 @@
+## 2024-05-15 - [Path Traversal in FileReceiverActivity]
+**Vulnerability:** Path traversal vulnerability when receiving files via Android intents. The file name was used directly to create a `File` object in `TERMUX_RECEIVEDIR`, without validating whether the resolved path escaped the target directory.
+**Learning:** External intents/content providers can supply malicious filenames containing directory traversal characters (e.g., `../../../../bin/bash`), potentially overwriting sensitive files inside the app's internal storage when `FileReceiverActivity` tries to save the file.
+**Prevention:** Always use `getCanonicalPath()` to resolve the absolute file path and verify that it strictly starts with the expected canonical directory path (`canonicalReceiveDir + File.separator`) before writing or reading the file.

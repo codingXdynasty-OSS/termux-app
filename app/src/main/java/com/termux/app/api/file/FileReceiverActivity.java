@@ -213,6 +213,16 @@ public class FileReceiverActivity extends AppCompatActivity {
 
         try {
             final File outFile = new File(receiveDir, attachmentFileName);
+
+            // Prevent path traversal vulnerabilities by ensuring the resolved file path
+            // remains within the expected receive directory.
+            String canonicalReceiveDir = receiveDir.getCanonicalPath();
+            String canonicalOutFile = outFile.getCanonicalPath();
+            if (!canonicalOutFile.startsWith(canonicalReceiveDir + File.separator)) {
+                showErrorDialogAndQuit("Invalid file name (path traversal detected).");
+                return null;
+            }
+
             try (FileOutputStream f = new FileOutputStream(outFile)) {
                 byte[] buffer = new byte[4096];
                 int readBytes;
