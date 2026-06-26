@@ -439,9 +439,13 @@ public final class TerminalBuffer {
             throw new IllegalArgumentException(
                 "Illegal arguments! blockSet(" + sx + ", " + sy + ", " + w + ", " + h + ", " + val + ", " + mColumns + ", " + mScreenRows + ")");
         }
-        for (int y = 0; y < h; y++)
+        for (int y = 0; y < h; y++) {
+            // OPTIMIZATION: Hoist row allocation and bounds checking out of the inner loop
+            // to avoid redundant O(w*h) overhead when clearing large blocks.
+            TerminalRow line = allocateFullLineIfNecessary(externalToInternalRow(sy + y));
             for (int x = 0; x < w; x++)
-                setChar(sx + x, sy + y, val, style);
+                line.setChar(sx + x, val, style);
+        }
     }
 
     public TerminalRow allocateFullLineIfNecessary(int row) {
