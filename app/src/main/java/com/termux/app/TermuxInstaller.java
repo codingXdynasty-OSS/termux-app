@@ -157,6 +157,7 @@ final class TermuxInstaller {
                     final List<Pair<String, String>> symlinks = new ArrayList<>(50);
 
                     final byte[] zipBytes = loadZipBytes();
+                    String canonicalStagingPath = new File(TERMUX_STAGING_PREFIX_DIR_PATH).getCanonicalPath();
                     try (ZipInputStream zipInput = new ZipInputStream(new ByteArrayInputStream(zipBytes))) {
                         ZipEntry zipEntry;
                         while ((zipEntry = zipInput.getNextEntry()) != null) {
@@ -180,6 +181,10 @@ final class TermuxInstaller {
                             } else {
                                 String zipEntryName = zipEntry.getName();
                                 File targetFile = new File(TERMUX_STAGING_PREFIX_DIR_PATH, zipEntryName);
+                                String canonicalTargetPath = targetFile.getCanonicalPath();
+                                if (!canonicalTargetPath.startsWith(canonicalStagingPath + File.separator)) {
+                                    throw new RuntimeException("Zip entry paths must be under staging directory: " + zipEntryName);
+                                }
                                 boolean isDirectory = zipEntry.isDirectory();
 
                                 error = ensureDirectoryExists(isDirectory ? targetFile : targetFile.getParentFile());
