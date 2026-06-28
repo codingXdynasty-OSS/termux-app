@@ -92,6 +92,10 @@ public final class TerminalRow {
     public int findStartOfColumn(int column) {
         if (column == mColumns) return getSpaceUsed();
 
+        // Fast path for common case
+        if (!mHasNonOneWidthOrSurrogateChars)
+            return column;
+
         int currentColumn = 0;
         int currentCharIndex = 0;
         while (true) { // 0<2 1 < 2
