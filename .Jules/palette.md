@@ -1,0 +1,3 @@
+## 2023-10-27 - Terminal Toolbar Accessibility
+**Learning:** Termux's terminal toolbar text input (`app/src/main/res/layout/view_terminal_toolbar_text_input.xml`) lacked a `hint` and `contentDescription`, and used `tools:ignore="LabelFor"`. Removing the ignore and properly adding a hint and content description improves accessibility, particularly for screen readers, and helps contextualize the input for sighted users.
+**Action:** When adding or modifying input fields, ensure they have proper hints and content descriptions instead of suppressing lint warnings. Add string resources for these attributes in `strings.xml`.

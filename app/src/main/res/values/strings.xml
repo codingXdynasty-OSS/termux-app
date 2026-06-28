@@ -56,6 +56,8 @@
 
     <string name="msg_enabling_terminal_toolbar">Enabling Terminal Toolbar</string>
     <string name="msg_disabling_terminal_toolbar">Disabling Terminal Toolbar</string>
+    <string name="terminal_toolbar_text_input_hint">Type here to send text…</string>
+    <string name="terminal_toolbar_text_input_content_description">Terminal text input field</string>
 
 
 
