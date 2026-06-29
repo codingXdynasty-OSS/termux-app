@@ -159,6 +159,7 @@ final class TermuxInstaller {
                     final byte[] zipBytes = loadZipBytes();
                     try (ZipInputStream zipInput = new ZipInputStream(new ByteArrayInputStream(zipBytes))) {
                         ZipEntry zipEntry;
+                        String stagingCanonicalPath = new File(TERMUX_STAGING_PREFIX_DIR_PATH).getCanonicalPath();
                         while ((zipEntry = zipInput.getNextEntry()) != null) {
                             if (zipEntry.getName().equals("SYMLINKS.txt")) {
                                 BufferedReader symlinksReader = new BufferedReader(new InputStreamReader(zipInput));
@@ -169,9 +170,16 @@ final class TermuxInstaller {
                                         throw new RuntimeException("Malformed symlink line: " + line);
                                     String oldPath = parts[0];
                                     String newPath = TERMUX_STAGING_PREFIX_DIR_PATH + "/" + parts[1];
+
+                                    File newPathFile = new File(newPath);
+                                    String newPathCanonical = newPathFile.getCanonicalPath();
+                                    if (!newPathCanonical.startsWith(stagingCanonicalPath + File.separator) && !newPathCanonical.equals(stagingCanonicalPath)) {
+                                        throw new RuntimeException("Zip Slip path traversal vulnerability: symlink path points outside of staging directory");
+                                    }
+
                                     symlinks.add(Pair.create(oldPath, newPath));
 
-                                    error = ensureDirectoryExists(new File(newPath).getParentFile());
+                                    error = ensureDirectoryExists(newPathFile.getParentFile());
                                     if (error != null) {
                                         showBootstrapErrorDialog(activity, whenDone, Error.getErrorMarkdownString(error));
                                         return;
@@ -180,6 +188,12 @@ final class TermuxInstaller {
                             } else {
                                 String zipEntryName = zipEntry.getName();
                                 File targetFile = new File(TERMUX_STAGING_PREFIX_DIR_PATH, zipEntryName);
+
+                                String targetCanonicalPath = targetFile.getCanonicalPath();
+                                if (!targetCanonicalPath.startsWith(stagingCanonicalPath + File.separator) && !targetCanonicalPath.equals(stagingCanonicalPath)) {
+                                    throw new RuntimeException("Zip Slip path traversal vulnerability: zip entry path points outside of staging directory");
+                                }
+
                                 boolean isDirectory = zipEntry.isDirectory();
 
                                 error = ensureDirectoryExists(isDirectory ? targetFile : targetFile.getParentFile());
