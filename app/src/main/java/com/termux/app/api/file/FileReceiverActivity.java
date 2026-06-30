@@ -14,6 +14,7 @@ import com.termux.R;
 import com.termux.shared.android.PackageUtils;
 import com.termux.shared.data.DataUtils;
 import com.termux.shared.data.IntentUtils;
+import com.termux.shared.file.FileUtils;
 import com.termux.shared.net.uri.UriUtils;
 import com.termux.shared.interact.MessageDialogUtils;
 import com.termux.shared.net.uri.UriScheme;
@@ -206,13 +207,19 @@ public class FileReceiverActivity extends AppCompatActivity {
             return null;
         }
 
+        String sanitizedFileName = FileUtils.sanitizeFileName(attachmentFileName, false, false);
+        if (DataUtils.isNullOrEmpty(sanitizedFileName)) {
+            showErrorDialogAndQuit("File name cannot be null or empty after sanitization");
+            return null;
+        }
+
         if (!receiveDir.isDirectory() && !receiveDir.mkdirs()) {
             showErrorDialogAndQuit("Cannot create directory: " + receiveDir.getAbsolutePath());
             return null;
         }
 
         try {
-            final File outFile = new File(receiveDir, attachmentFileName);
+            final File outFile = new File(receiveDir, sanitizedFileName);
             try (FileOutputStream f = new FileOutputStream(outFile)) {
                 byte[] buffer = new byte[4096];
                 int readBytes;
