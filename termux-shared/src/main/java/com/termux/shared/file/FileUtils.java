@@ -50,6 +50,8 @@ public class FileUtils {
 
     private static final String LOG_TAG = "FileUtils";
 
+    private static final Pattern PERMISSION_PATTERN = Pattern.compile("^([r-])[w-][x-]$");
+
     /**
      * Get canonical path.
      *
@@ -1978,7 +1980,7 @@ public class FileUtils {
      */
     public static boolean isValidPermissionString(final String string) {
         if (string == null || string.isEmpty()) return false;
-        return Pattern.compile("^([r-])[w-][x-]$", 0).matcher(string).matches();
+        return PERMISSION_PATTERN.matcher(string).matches();
     }
 
 
