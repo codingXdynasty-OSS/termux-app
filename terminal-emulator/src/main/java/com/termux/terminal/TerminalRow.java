@@ -91,6 +91,10 @@ public final class TerminalRow {
     /** Note that the column may end of second half of wide character. */
     public int findStartOfColumn(int column) {
         if (column == mColumns) return getSpaceUsed();
+        // Fast path: if all characters are 1-column wide, the column index exactly matches the char index.
+        // We safely bound it by mSpaceUsed (which is always >= mColumns when there are no wide/combining chars)
+        // to prevent out-of-bounds access.
+        if (!mHasNonOneWidthOrSurrogateChars) return Math.min(column, mSpaceUsed);
 
         int currentColumn = 0;
         int currentCharIndex = 0;
@@ -128,6 +132,9 @@ public final class TerminalRow {
     }
 
     private boolean wideDisplayCharacterStartingAt(int column) {
+        // Fast path: if no wide characters exist in the row, we don't need to search
+        if (!mHasNonOneWidthOrSurrogateChars) return false;
+
         for (int currentCharIndex = 0, currentColumn = 0; currentCharIndex < mSpaceUsed; ) {
             char c = mText[currentCharIndex++];
             int codePoint = Character.isHighSurrogate(c) ? Character.toCodePoint(c, mText[currentCharIndex++]) : c;

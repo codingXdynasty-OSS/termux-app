@@ -1,0 +1,3 @@
+## 2024-11-20 - Fast paths in TerminalRow need boundary checks
+**Learning:** When turning an O(N) loop into an O(1) early-return fast path (e.g., column index matching char index when all chars have width 1), you still have to respect the bounds that the original loop respected. The loop bounded execution by `mSpaceUsed`. Without enforcing `Math.min(column, mSpaceUsed)`, requesting a column far beyond the end of the line returns out of bounds.
+**Action:** When bypassing a loop with a fast path, always verify if the loop had boundary conditions (like `i < length`) and ensure the fast path respects those same boundaries.
