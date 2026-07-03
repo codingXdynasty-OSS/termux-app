@@ -213,6 +213,10 @@ public class FileReceiverActivity extends AppCompatActivity {
 
         try {
             final File outFile = new File(receiveDir, attachmentFileName);
+            if (!com.termux.shared.file.FileUtils.isPathInDirPath(outFile.getCanonicalPath(), receiveDir.getCanonicalPath(), true)) {
+                showErrorDialogAndQuit("Invalid file name: path traversal not allowed.");
+                return null;
+            }
             try (FileOutputStream f = new FileOutputStream(outFile)) {
                 byte[] buffer = new byte[4096];
                 int readBytes;
