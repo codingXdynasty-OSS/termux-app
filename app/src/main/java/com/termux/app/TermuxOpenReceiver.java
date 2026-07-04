@@ -13,6 +13,7 @@ import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 import android.webkit.MimeTypeMap;
 
+import com.termux.shared.file.FileUtils;
 import com.termux.shared.termux.plugins.TermuxPluginUtils;
 import com.termux.shared.data.DataUtils;
 import com.termux.shared.data.IntentUtils;
@@ -206,7 +207,7 @@ public class TermuxOpenReceiver extends BroadcastReceiver {
                 Logger.logDebug(LOG_TAG, "Open file request received from " + callingPackageName + " for \"" + path + "\" with mode \"" + mode + "\"");
                 String storagePath = Environment.getExternalStorageDirectory().getCanonicalPath();
                 // See https://support.google.com/faqs/answer/7496913:
-                if (!(path.startsWith(TermuxConstants.TERMUX_FILES_DIR_PATH) || path.startsWith(storagePath))) {
+                if (!(FileUtils.isPathInDirPath(path, TermuxConstants.TERMUX_FILES_DIR_PATH, false) || FileUtils.isPathInDirPath(path, storagePath, false))) {
                     throw new IllegalArgumentException("Invalid path: " + path);
                 }
 
