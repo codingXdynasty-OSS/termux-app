@@ -1,0 +1,4 @@
+## 2024-05-24 - PendingIntent Mutability Vulnerability
+**Vulnerability:** PendingIntents were being created without explicit mutability flags (e.g. `FLAG_IMMUTABLE` or `FLAG_MUTABLE`). Since Android 12 (API level 31), creating PendingIntents without specifying mutability is disallowed and can lead to security vulnerabilities where malicious apps could intercept and mutate the Intent data before it is delivered, allowing them to perform unauthorized actions or steal data.
+**Learning:** Even though `minSdkVersion` is 21, the app can be run on Android 12+. Missing mutability flags make the app vulnerable to Intent redirection or manipulation.
+**Prevention:** Always explicitly define `PendingIntent.FLAG_IMMUTABLE` (or `FLAG_MUTABLE` if strictly required for specific use cases like inline replies) when creating `PendingIntent`s using `PendingIntent.getActivity`, `getService`, or `getBroadcast`.
