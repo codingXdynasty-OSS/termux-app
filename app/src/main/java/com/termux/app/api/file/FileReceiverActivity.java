@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.termux.R;
 import com.termux.shared.android.PackageUtils;
 import com.termux.shared.data.DataUtils;
+import com.termux.shared.file.FileUtils;
 import com.termux.shared.data.IntentUtils;
 import com.termux.shared.net.uri.UriUtils;
 import com.termux.shared.interact.MessageDialogUtils;
@@ -213,6 +214,12 @@ public class FileReceiverActivity extends AppCompatActivity {
 
         try {
             final File outFile = new File(receiveDir, attachmentFileName);
+
+            if (!FileUtils.isPathInDirPath(outFile.getAbsolutePath(), receiveDir.getAbsolutePath(), true)) {
+                showErrorDialogAndQuit("Invalid file name: " + attachmentFileName);
+                return null;
+            }
+
             try (FileOutputStream f = new FileOutputStream(outFile)) {
                 byte[] buffer = new byte[4096];
                 int readBytes;
