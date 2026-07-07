@@ -1,0 +1,4 @@
+## 2024-05-30 - [Fix PendingIntent mutability vulnerability]
+**Vulnerability:** PendingIntents created without explicit mutability flags (FLAG_IMMUTABLE or FLAG_MUTABLE) which is required in newer Android versions and recommended for security to prevent Intent hijacking. In `TermuxService`, several PendingIntents are created with a flags value of `0` instead of `PendingIntent.FLAG_IMMUTABLE`.
+**Learning:** Even though `compileSdkVersion` is 36, older code might still pass `0` to `PendingIntent` creation methods, which makes them implicitly mutable on older Android versions and can crash on Android 12+ (SDK 31+) if mutability is not explicitly specified. Since compile SDK is high enough, we can directly use `PendingIntent.FLAG_IMMUTABLE` without version checks because Android safely ignores unknown flags on older versions.
+**Prevention:** Always use `PendingIntent.FLAG_IMMUTABLE` for internal Intents that do not need to be modified by the receiver.
