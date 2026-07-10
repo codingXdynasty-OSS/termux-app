@@ -1,0 +1,3 @@
+## 2024-03-24 - WcWidth ASCII Fast Path
+**Learning:** The Termux terminal rendering processes characters sequentially via `WcWidth.width(ucs)`. Because basic printable ASCII characters (ucs >= 32 and ucs <= 126) make up the vast majority of processed text, adding an early fast path to return 1 for this range significantly improves performance by avoiding multiple bounds checks and binary searches against zero-width and wide-character tables.
+**Action:** Always consider fast-paths for the most common input cases (like printable ASCII) in frequently called text rendering loops.
