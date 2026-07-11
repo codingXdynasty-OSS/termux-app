@@ -1,0 +1,1616 @@
+Downloading https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.2.1!
+
+Here are the highlights of this release:
+ - Windows ARM support
+ - Improved publishing APIs
+ - Better guidance for dependency verification failures
+
+For more details see https://docs.gradle.org/9.2.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Checking the license for package NDK (Side by side) 29.0.14206865 in /opt/android-sdk/licenses
+License for package NDK (Side by side) 29.0.14206865 accepted.
+Preparing "Install NDK (Side by side) 29.0.14206865 v.29.0.14206865".
+"Install NDK (Side by side) 29.0.14206865 v.29.0.14206865" ready.
+Installing NDK (Side by side) 29.0.14206865 in /opt/android-sdk/ndk/29.0.14206865
+"Install NDK (Side by side) 29.0.14206865 v.29.0.14206865" complete.
+"Install NDK (Side by side) 29.0.14206865 v.29.0.14206865" finished.
+
+> Task :app:downloadBootstraps
+Downloading https://github.com/termux/termux-packages/releases/download/bootstrap-2022.04.28-r5+apt-android-7/bootstrap-aarch64.zip ...
+Downloading https://github.com/termux/termux-packages/releases/download/bootstrap-2022.04.28-r5+apt-android-7/bootstrap-arm.zip ...
+Downloading https://github.com/termux/termux-packages/releases/download/bootstrap-2022.04.28-r5+apt-android-7/bootstrap-i686.zip ...
+Downloading https://github.com/termux/termux-packages/releases/download/bootstrap-2022.04.28-r5+apt-android-7/bootstrap-x86_64.zip ...
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :terminal-emulator:preBuild UP-TO-DATE
+> Task :terminal-emulator:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :terminal-view:preBuild UP-TO-DATE
+> Task :terminal-view:preDebugBuild UP-TO-DATE
+> Task :termux-shared:preBuild UP-TO-DATE
+> Task :termux-shared:preDebugBuild UP-TO-DATE
+> Task :terminal-emulator:writeDebugAarMetadata
+> Task :terminal-view:writeDebugAarMetadata
+> Task :termux-shared:writeDebugAarMetadata
+> Task :terminal-emulator:processDebugNavigationResources
+> Task :terminal-view:processDebugNavigationResources
+> Task :app:checkDebugAarMetadata
+> Task :termux-shared:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugResValues
+> Task :terminal-emulator:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :terminal-emulator:generateDebugResources
+> Task :terminal-emulator:packageDebugResources
+> Task :terminal-view:generateDebugResValues
+> Task :terminal-view:generateDebugResources
+> Task :terminal-view:packageDebugResources
+> Task :termux-shared:generateDebugResValues
+> Task :termux-shared:generateDebugResources
+> Task :termux-shared:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :terminal-emulator:extractDeepLinksDebug
+> Task :terminal-view:extractDeepLinksDebug
+> Task :termux-shared:extractDeepLinksDebug
+> Task :termux-shared:processDebugManifest
+> Task :terminal-emulator:processDebugManifest
+> Task :app:parseDebugLocalResources
+> Task :terminal-view:processDebugManifest
+> Task :terminal-emulator:compileDebugLibraryResources
+
+> Task :app:processDebugMainManifest
+/app/app/src/main/AndroidManifest.xml:44:9-41 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :terminal-emulator:parseDebugLocalResources
+> Task :terminal-view:compileDebugLibraryResources
+> Task :terminal-view:parseDebugLocalResources
+> Task :termux-shared:compileDebugLibraryResources
+> Task :terminal-emulator:javaPreCompileDebug
+> Task :terminal-view:javaPreCompileDebug
+> Task :terminal-view:generateDebugRFile
+> Task :terminal-emulator:generateDebugRFile
+> Task :termux-shared:parseDebugLocalResources
+> Task :termux-shared:javaPreCompileDebug
+
+> Task :terminal-emulator:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: /app/terminal-emulator/src/main/java/com/termux/terminal/TerminalSession.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :termux-shared:generateDebugRFile
+> Task :terminal-emulator:bundleLibCompileToJarDebug
+
+> Task :terminal-view:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: /app/terminal-view/src/main/java/com/termux/view/TerminalView.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :terminal-view:bundleLibCompileToJarDebug
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugResources
+
+> Task :termux-shared:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :termux-shared:bundleLibCompileToJarDebug
+> Task :app:mergeDebugShaders
+
+> Task :app:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :terminal-emulator:mergeDebugShaders
+> Task :app:bundleDebugClassesToRuntimeJar
+
+> Task :app:compileDebugUnitTestJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :terminal-emulator:compileDebugShaders NO-SOURCE
+> Task :terminal-emulator:generateDebugAssets UP-TO-DATE
+> Task :terminal-emulator:mergeDebugAssets
+> Task :terminal-view:mergeDebugShaders
+> Task :terminal-view:compileDebugShaders NO-SOURCE
+> Task :terminal-view:generateDebugAssets UP-TO-DATE
+> Task :terminal-view:mergeDebugAssets
+> Task :termux-shared:mergeDebugShaders
+> Task :termux-shared:compileDebugShaders NO-SOURCE
+> Task :termux-shared:generateDebugAssets UP-TO-DATE
+> Task :termux-shared:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:processDebugUnitTestManifest
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugUnitTestJavaRes NO-SOURCE
+> Task :terminal-emulator:processDebugJavaRes NO-SOURCE
+> Task :terminal-emulator:bundleLibRuntimeToJarDebug
+> Task :terminal-view:bundleLibRuntimeToJarDebug
+> Task :terminal-view:processDebugJavaRes NO-SOURCE
+> Task :termux-shared:processDebugJavaRes NO-SOURCE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseBuildConfig
+> Task :terminal-emulator:preReleaseBuild UP-TO-DATE
+> Task :termux-shared:bundleLibRuntimeToJarDebug
+> Task :app:javaPreCompileRelease
+> Task :terminal-emulator:writeReleaseAarMetadata
+> Task :app:testDebugUnitTest
+> Task :terminal-view:preReleaseBuild UP-TO-DATE
+> Task :termux-shared:preReleaseBuild UP-TO-DATE
+> Task :terminal-view:writeReleaseAarMetadata
+> Task :termux-shared:writeReleaseAarMetadata
+> Task :terminal-emulator:processReleaseNavigationResources
+> Task :terminal-view:processReleaseNavigationResources
+> Task :app:checkReleaseAarMetadata
+> Task :termux-shared:processReleaseNavigationResources
+> Task :app:processReleaseNavigationResources
+> Task :app:compileReleaseNavigationResources
+> Task :app:generateReleaseResValues
+> Task :terminal-emulator:generateReleaseResValues
+> Task :terminal-emulator:generateReleaseResources
+> Task :terminal-emulator:packageReleaseResources
+> Task :terminal-view:generateReleaseResValues
+> Task :terminal-view:generateReleaseResources
+> Task :terminal-view:packageReleaseResources
+> Task :termux-shared:generateReleaseResValues
+> Task :termux-shared:generateReleaseResources
+> Task :termux-shared:packageReleaseResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :terminal-emulator:extractDeepLinksRelease
+> Task :terminal-emulator:processReleaseManifest
+> Task :terminal-view:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :terminal-view:processReleaseManifest
+> Task :termux-shared:extractDeepLinksRelease
+> Task :terminal-emulator:compileReleaseLibraryResources
+> Task :termux-shared:processReleaseManifest
+> Task :terminal-emulator:parseReleaseLocalResources
+
+> Task :app:processReleaseMainManifest
+/app/app/src/main/AndroidManifest.xml:44:9-41 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :terminal-emulator:generateReleaseRFile
+> Task :terminal-view:compileReleaseLibraryResources
+> Task :terminal-view:parseReleaseLocalResources
+> Task :terminal-view:generateReleaseRFile
+> Task :termux-shared:compileReleaseLibraryResources
+> Task :terminal-emulator:javaPreCompileRelease
+> Task :termux-shared:parseReleaseLocalResources
+> Task :terminal-view:javaPreCompileRelease
+> Task :app:mergeReleaseResources
+> Task :termux-shared:generateReleaseRFile
+
+> Task :terminal-emulator:compileReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: /app/terminal-emulator/src/main/java/com/termux/terminal/TerminalSession.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :terminal-emulator:bundleLibCompileToJarRelease
+> Task :termux-shared:javaPreCompileRelease
+
+> Task :terminal-view:compileReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: /app/terminal-view/src/main/java/com/termux/view/TerminalView.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :terminal-view:bundleLibCompileToJarRelease
+> Task :app:javaPreCompileReleaseUnitTest
+> Task :app:processReleaseResources
+
+> Task :termux-shared:compileReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :app:mergeReleaseShaders
+> Task :termux-shared:bundleLibCompileToJarRelease
+> Task :app:compileReleaseShaders NO-SOURCE
+
+> Task :app:compileReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :terminal-emulator:mergeReleaseShaders
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
+
+> Task :app:compileReleaseUnitTestJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :terminal-emulator:compileReleaseShaders NO-SOURCE
+> Task :terminal-emulator:generateReleaseAssets UP-TO-DATE
+> Task :terminal-emulator:mergeReleaseAssets
+> Task :terminal-view:mergeReleaseShaders
+> Task :terminal-view:compileReleaseShaders NO-SOURCE
+> Task :terminal-view:generateReleaseAssets UP-TO-DATE
+> Task :terminal-view:mergeReleaseAssets
+> Task :termux-shared:mergeReleaseShaders
+> Task :termux-shared:compileReleaseShaders NO-SOURCE
+> Task :termux-shared:generateReleaseAssets UP-TO-DATE
+> Task :termux-shared:mergeReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:packageReleaseUnitTestForUnitTest
+> Task :app:processReleaseUnitTestManifest
+> Task :app:generateReleaseUnitTestConfig
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :terminal-emulator:processReleaseJavaRes NO-SOURCE
+> Task :terminal-emulator:bundleLibRuntimeToJarRelease
+> Task :terminal-view:processReleaseJavaRes NO-SOURCE
+> Task :terminal-view:bundleLibRuntimeToJarRelease
+> Task :termux-shared:processReleaseJavaRes NO-SOURCE
+> Task :terminal-emulator:preDebugUnitTestBuild UP-TO-DATE
+> Task :termux-shared:bundleLibRuntimeToJarRelease
+> Task :terminal-emulator:generateDebugUnitTestStubRFile
+> Task :app:testReleaseUnitTest
+> Task :app:test
+> Task :terminal-emulator:javaPreCompileDebugUnitTest
+> Task :terminal-emulator:processDebugUnitTestJavaRes NO-SOURCE
+
+> Task :terminal-emulator:compileDebugUnitTestJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :terminal-emulator:testDebugUnitTest
+
+ApcTest > testApcConsumed STARTED
+
+ApcTest > testApcConsumed PASSED
+
+ByteQueueTest > testCompleteWrites STARTED
+
+ByteQueueTest > testCompleteWrites PASSED
+
+ByteQueueTest > testWriteNotesClosing STARTED
+
+ByteQueueTest > testWriteNotesClosing PASSED
+
+ByteQueueTest > testReadNonBlocking STARTED
+
+ByteQueueTest > testReadNonBlocking PASSED
+
+ByteQueueTest > testQueueWraparound STARTED
+
+ByteQueueTest > testQueueWraparound PASSED
+
+ControlSequenceIntroducerTest > testManyParameters STARTED
+
+ControlSequenceIntroducerTest > testManyParameters PASSED
+
+ControlSequenceIntroducerTest > testCsi3J STARTED
+
+ControlSequenceIntroducerTest > testCsi3J PASSED
+
+ControlSequenceIntroducerTest > testCsiSGRParameters STARTED
+
+ControlSequenceIntroducerTest > testCsiSGRParameters PASSED
+
+ControlSequenceIntroducerTest > testCsiS STARTED
+
+ControlSequenceIntroducerTest > testCsiS PASSED
+
+ControlSequenceIntroducerTest > testCsiT STARTED
+
+ControlSequenceIntroducerTest > testCsiT PASSED
+
+ControlSequenceIntroducerTest > testCsiX STARTED
+
+ControlSequenceIntroducerTest > testCsiX PASSED
+
+ControlSequenceIntroducerTest > testUnderlineVariants STARTED
+
+ControlSequenceIntroducerTest > testUnderlineVariants PASSED
+
+ControlSequenceIntroducerTest > testReportPixelSize STARTED
+
+ControlSequenceIntroducerTest > testReportPixelSize PASSED
+
+ControlSequenceIntroducerTest > testRepeat STARTED
+
+ControlSequenceIntroducerTest > testRepeat PASSED
+
+CursorAndScreenTest > testReportCursorPosition STARTED
+
+CursorAndScreenTest > testReportCursorPosition PASSED
+
+CursorAndScreenTest > testDeleteCharacters STARTED
+
+CursorAndScreenTest > testDeleteCharacters PASSED
+
+CursorAndScreenTest > testCursorBack STARTED
+
+CursorAndScreenTest > testCursorBack PASSED
+
+CursorAndScreenTest > testCursorDown STARTED
+
+CursorAndScreenTest > testCursorDown PASSED
+
+CursorAndScreenTest > testDeleteLinesKeepsStyles STARTED
+
+CursorAndScreenTest > testDeleteLinesKeepsStyles PASSED
+
+CursorAndScreenTest > testCursorForward STARTED
+
+CursorAndScreenTest > testCursorForward PASSED
+
+CursorAndScreenTest > testInsertMode STARTED
+
+CursorAndScreenTest > testInsertMode PASSED
+
+CursorAndScreenTest > testCursorSaveRestoreTextStyle STARTED
+
+CursorAndScreenTest > testCursorSaveRestoreTextStyle PASSED
+
+CursorAndScreenTest > testClearingOfAutowrap STARTED
+
+CursorAndScreenTest > testClearingOfAutowrap PASSED
+
+CursorAndScreenTest > testCursorUp STARTED
+
+CursorAndScreenTest > testCursorUp PASSED
+
+CursorAndScreenTest > testCursorSaveRestoreLocation STARTED
+
+CursorAndScreenTest > testCursorSaveRestoreLocation PASSED
+
+CursorAndScreenTest > testCursorHorizontalPositionAbsolute STARTED
+
+CursorAndScreenTest > testCursorHorizontalPositionAbsolute PASSED
+
+CursorAndScreenTest > testBackspaceAcrossWrappedLines STARTED
+
+CursorAndScreenTest > testBackspaceAcrossWrappedLines PASSED
+
+DecSetTest > testWrapAroundMode STARTED
+
+DecSetTest > testWrapAroundMode PASSED
+
+DecSetTest > testEnableDisableCursor STARTED
+
+DecSetTest > testEnableDisableCursor PASSED
+
+DecSetTest > testBracketedPasteMode STARTED
+
+DecSetTest > testBracketedPasteMode PASSED
+
+DeviceControlStringTest > testReportColorsAndName STARTED
+
+DeviceControlStringTest > testReportColorsAndName PASSED
+
+DeviceControlStringTest > testReallyLongDeviceControlString STARTED
+
+DeviceControlStringTest > testReallyLongDeviceControlString PASSED
+
+DeviceControlStringTest > testReportKeys STARTED
+
+DeviceControlStringTest > testReportKeys PASSED
+
+HistoryTest > testHistory STARTED
+
+HistoryTest > testHistory PASSED
+
+HistoryTest > testHistoryWithScrollRegion STARTED
+
+HistoryTest > testHistoryWithScrollRegion PASSED
+
+KeyHandlerTest > testTermCaps STARTED
+
+KeyHandlerTest > testTermCaps PASSED
+
+KeyHandlerTest > testKeyCodes STARTED
+
+KeyHandlerTest > testKeyCodes PASSED
+
+OperatingSystemControlTest > testSettingDynamicColors STARTED
+
+OperatingSystemControlTest > testSettingDynamicColors PASSED
+
+OperatingSystemControlTest > testReportSpecialColors STARTED
+
+OperatingSystemControlTest > testReportSpecialColors PASSED
+
+OperatingSystemControlTest > testResettingTerminalResetsColor STARTED
+
+OperatingSystemControlTest > testResettingTerminalResetsColor PASSED
+
+OperatingSystemControlTest > testTitleStack STARTED
+
+OperatingSystemControlTest > testTitleStack PASSED
+
+OperatingSystemControlTest > testResetColor STARTED
+
+OperatingSystemControlTest > testResetColor PASSED
+
+OperatingSystemControlTest > testSetColor STARTED
+
+OperatingSystemControlTest > testSetColor PASSED
+
+OperatingSystemControlTest > testSetTitle STARTED
+
+OperatingSystemControlTest > testSetTitle PASSED
+
+RectangularAreasTest > testSelectiveEraseInDisplay STARTED
+
+RectangularAreasTest > testSelectiveEraseInDisplay PASSED
+
+RectangularAreasTest > testSelectiveEraseInLine STARTED
+
+RectangularAreasTest > testSelectiveEraseInLine PASSED
+
+RectangularAreasTest > testRectangularCopy STARTED
+
+RectangularAreasTest > testRectangularCopy PASSED
+
+RectangularAreasTest > testSelectiveEraseInRectangle STARTED
+
+RectangularAreasTest > testSelectiveEraseInRectangle PASSED
+
+RectangularAreasTest > testChangeAttributesInRectangularArea STARTED
+
+RectangularAreasTest > testChangeAttributesInRectangularArea PASSED
+
+RectangularAreasTest > testReverseAttributesInRectangularArea STARTED
+
+RectangularAreasTest > testReverseAttributesInRectangularArea PASSED
+
+RectangularAreasTest > testEraseRectangularArea STARTED
+
+RectangularAreasTest > testEraseRectangularArea PASSED
+
+RectangularAreasTest > testFillRectangularArea STARTED
+
+RectangularAreasTest > testFillRectangularArea PASSED
+
+ResizeTest > testResizeWhenInAltBuffer STARTED
+
+ResizeTest > testResizeWhenInAltBuffer PASSED
+
+ResizeTest > testVerticalResize STARTED
+
+ResizeTest > testVerticalResize PASSED
+
+ResizeTest > testResizeWithWideChars STARTED
+
+ResizeTest > testResizeWithWideChars PASSED
+
+ResizeTest > testResizeWithMoreWideChars STARTED
+
+ResizeTest > testResizeWithMoreWideChars PASSED
+
+ResizeTest > testShrinkingInAltBuffer STARTED
+
+ResizeTest > testShrinkingInAltBuffer PASSED
+
+ResizeTest > testResizeWithLineWrappingContinuing STARTED
+
+ResizeTest > testResizeWithLineWrappingContinuing PASSED
+
+ResizeTest > testResizeWhenHasHistory STARTED
+
+ResizeTest > testResizeWhenHasHistory PASSED
+
+ResizeTest > testResizeAfterHistoryWraparound STARTED
+
+ResizeTest > testResizeAfterHistoryWraparound PASSED
+
+ResizeTest > testCursorPositionWhenShrinking STARTED
+
+ResizeTest > testCursorPositionWhenShrinking PASSED
+
+ResizeTest > testHorizontalResize STARTED
+
+ResizeTest > testHorizontalResize PASSED
+
+ResizeTest > testResizeWithCombiningCharInLastColumn STARTED
+
+ResizeTest > testResizeWithCombiningCharInLastColumn PASSED
+
+ResizeTest > testResizeAfterNewlineWhenInAltBuffer STARTED
+
+ResizeTest > testResizeAfterNewlineWhenInAltBuffer PASSED
+
+ResizeTest > testLineWrap STARTED
+
+ResizeTest > testLineWrap PASSED
+
+ScreenBufferTest > testGetSelectedText STARTED
+
+ScreenBufferTest > testGetSelectedText PASSED
+
+ScreenBufferTest > testGetSelectedTextJoinFullLines STARTED
+
+ScreenBufferTest > testGetSelectedTextJoinFullLines PASSED
+
+ScreenBufferTest > testBlockSet STARTED
+
+ScreenBufferTest > testBlockSet PASSED
+
+ScreenBufferTest > testGetWordAtLocation STARTED
+
+ScreenBufferTest > testGetWordAtLocation PASSED
+
+ScreenBufferTest > testBasics STARTED
+
+ScreenBufferTest > testBasics PASSED
+
+ScrollRegionTest > testScrollRegionResetWithOriginMode STARTED
+
+ScrollRegionTest > testScrollRegionResetWithOriginMode PASSED
+
+ScrollRegionTest > testScrollRegionTop STARTED
+
+ScrollRegionTest > testScrollRegionTop PASSED
+
+ScrollRegionTest > testScrollRegionRight STARTED
+
+ScrollRegionTest > testScrollRegionRight PASSED
+
+ScrollRegionTest > testScrollRegionOnAllSides STARTED
+
+ScrollRegionTest > testScrollRegionOnAllSides PASSED
+
+ScrollRegionTest > testBackwardIndex STARTED
+
+ScrollRegionTest > testBackwardIndex PASSED
+
+ScrollRegionTest > testScrollRegionLeft STARTED
+
+ScrollRegionTest > testScrollRegionLeft PASSED
+
+ScrollRegionTest > testScrollRegionBottom STARTED
+
+ScrollRegionTest > testScrollRegionBottom PASSED
+
+ScrollRegionTest > testNELRespectsLeftMargin STARTED
+
+ScrollRegionTest > testNELRespectsLeftMargin PASSED
+
+ScrollRegionTest > testSdRespectsLeftMargin STARTED
+
+ScrollRegionTest > testSdRespectsLeftMargin PASSED
+
+ScrollRegionTest > testScrollDownBelowScrollRegion STARTED
+
+ScrollRegionTest > testScrollDownBelowScrollRegion PASSED
+
+ScrollRegionTest > testForwardIndex STARTED
+
+ScrollRegionTest > testForwardIndex PASSED
+
+ScrollRegionTest > testScrollRegionDoesNotLimitCursorMovement STARTED
+
+ScrollRegionTest > testScrollRegionDoesNotLimitCursorMovement PASSED
+
+ScrollRegionTest > testRiRespectsLeftMargin STARTED
+
+ScrollRegionTest > testRiRespectsLeftMargin PASSED
+
+ScrollRegionTest > testScrollDownWithScrollRegion STARTED
+
+ScrollRegionTest > testScrollDownWithScrollRegion PASSED
+
+ScrollRegionTest > testClearingWhenScrollingWithMargins STARTED
+
+ScrollRegionTest > testClearingWhenScrollingWithMargins PASSED
+
+ScrollRegionTest > testDECCOLMResetsScrollMargin STARTED
+
+ScrollRegionTest > testDECCOLMResetsScrollMargin PASSED
+
+ScrollRegionTest > testScrollOutsideVerticalRegion STARTED
+
+ScrollRegionTest > testScrollOutsideVerticalRegion PASSED
+
+TerminalRowTest > testAscii STARTED
+
+TerminalRowTest > testAscii PASSED
+
+TerminalRowTest > testSurrogateCharsWithNormalDisplayWidth STARTED
+
+TerminalRowTest > testSurrogateCharsWithNormalDisplayWidth PASSED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidthOverlapping STARTED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidthOverlapping PASSED
+
+TerminalRowTest > testDoubleWidthSurrogage STARTED
+
+TerminalRowTest > testDoubleWidthSurrogage PASSED
+
+TerminalRowTest > testUnicode STARTED
+
+TerminalRowTest > testUnicode PASSED
+
+TerminalRowTest > testReplacementChar STARTED
+
+TerminalRowTest > testReplacementChar PASSED
+
+TerminalRowTest > testSimpleDiaresis STARTED
+
+TerminalRowTest > testSimpleDiaresis PASSED
+
+TerminalRowTest > testInsertWideAtLastColumn STARTED
+
+TerminalRowTest > testInsertWideAtLastColumn PASSED
+
+TerminalRowTest > testCrashATE145 STARTED
+
+TerminalRowTest > testCrashATE145 PASSED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithSelf STARTED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithSelf PASSED
+
+TerminalRowTest > testNormalization STARTED
+
+TerminalRowTest > testNormalization PASSED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidth STARTED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidth PASSED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithNormalDisplayWidth STARTED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithNormalDisplayWidth PASSED
+
+TerminalRowTest > testOneColumn STARTED
+
+TerminalRowTest > testOneColumn PASSED
+
+TerminalRowTest > testStaticConstants STARTED
+
+TerminalRowTest > testStaticConstants PASSED
+
+TerminalRowTest > testDoubleWidth STARTED
+
+TerminalRowTest > testDoubleWidth PASSED
+
+TerminalTest > testSoftTerminalReset STARTED
+
+TerminalTest > testSoftTerminalReset PASSED
+
+TerminalTest > testScrollDownInAltBuffer STARTED
+
+TerminalTest > testScrollDownInAltBuffer PASSED
+
+TerminalTest > testParseColor STARTED
+
+TerminalTest > testParseColor PASSED
+
+TerminalTest > testBel STARTED
+
+TerminalTest > testBel PASSED
+
+TerminalTest > testTab STARTED
+
+TerminalTest > testTab PASSED
+
+TerminalTest > testPaste STARTED
+
+TerminalTest > testPaste PASSED
+
+TerminalTest > testSetCursorStyle STARTED
+
+TerminalTest > testSetCursorStyle PASSED
+
+TerminalTest > testBackgroundColorErase STARTED
+
+TerminalTest > testBackgroundColorErase PASSED
+
+TerminalTest > testSelectGraphics STARTED
+
+TerminalTest > testSelectGraphics PASSED
+
+TerminalTest > testDeviceStatusReport STARTED
+
+TerminalTest > testDeviceStatusReport PASSED
+
+TerminalTest > testMouseClick STARTED
+
+TerminalTest > testMouseClick PASSED
+
+TerminalTest > testNormalization STARTED
+
+TerminalTest > testNormalization PASSED
+
+TerminalTest > testAutomargins STARTED
+
+TerminalTest > testAutomargins PASSED
+
+TerminalTest > testLineDrawing STARTED
+
+TerminalTest > testLineDrawing PASSED
+
+TerminalTest > testScreen STARTED
+
+TerminalTest > testScreen PASSED
+
+TerminalTest > testCursorPositioning STARTED
+
+TerminalTest > testCursorPositioning PASSED
+
+TerminalTest > testReportTerminalSize STARTED
+
+TerminalTest > testReportTerminalSize PASSED
+
+TextStyleTest > testEncodingSingle STARTED
+
+TextStyleTest > testEncodingSingle PASSED
+
+TextStyleTest > testEncodingCombinations STARTED
+
+TextStyleTest > testEncodingCombinations PASSED
+
+TextStyleTest > testEncodingProtected STARTED
+
+TextStyleTest > testEncodingProtected PASSED
+
+TextStyleTest > testEncodingStrikeThrough STARTED
+
+TextStyleTest > testEncodingStrikeThrough PASSED
+
+TextStyleTest > testEncoding24Bit STARTED
+
+TextStyleTest > testEncoding24Bit PASSED
+
+UnicodeInputTest > testWideCharacterDeletion STARTED
+
+UnicodeInputTest > testWideCharacterDeletion PASSED
+
+UnicodeInputTest > testUnassignedCodePoint STARTED
+
+UnicodeInputTest > testUnassignedCodePoint PASSED
+
+UnicodeInputTest > testOverlongUtf8Encoding STARTED
+
+UnicodeInputTest > testOverlongUtf8Encoding PASSED
+
+UnicodeInputTest > testStuff STARTED
+
+UnicodeInputTest > testStuff PASSED
+
+UnicodeInputTest > testIllFormedUtf8SuccessorByteNotConsumed STARTED
+
+UnicodeInputTest > testIllFormedUtf8SuccessorByteNotConsumed PASSED
+
+UnicodeInputTest > testWideCharacterWithoutWrapping STARTED
+
+UnicodeInputTest > testWideCharacterWithoutWrapping PASSED
+
+UnicodeInputTest > testWideCharOverwriting STARTED
+
+UnicodeInputTest > testWideCharOverwriting PASSED
+
+UnicodeInputTest > testCombiningCharacterInFirstColumn STARTED
+
+UnicodeInputTest > testCombiningCharacterInFirstColumn PASSED
+
+UnicodeInputTest > testSimpleCombining STARTED
+
+UnicodeInputTest > testSimpleCombining PASSED
+
+UnicodeInputTest > testCombiningCharacterInLastColumn STARTED
+
+UnicodeInputTest > testCombiningCharacterInLastColumn PASSED
+
+UnicodeInputTest > testWideCharacterInLastColumn STARTED
+
+UnicodeInputTest > testWideCharacterInLastColumn PASSED
+
+WcWidthTest > testPrintableAscii STARTED
+
+WcWidthTest > testPrintableAscii PASSED
+
+WcWidthTest > testSomeWide STARTED
+
+WcWidthTest > testSomeWide PASSED
+
+WcWidthTest > testSomeNonWide STARTED
+
+WcWidthTest > testSomeNonWide PASSED
+
+WcWidthTest > testCombining STARTED
+
+WcWidthTest > testCombining PASSED
+
+WcWidthTest > testSofthyphen STARTED
+
+WcWidthTest > testSofthyphen PASSED
+
+WcWidthTest > testWordJoiner STARTED
+
+WcWidthTest > testWordJoiner PASSED
+
+WcWidthTest > testEmojis STARTED
+
+WcWidthTest > testEmojis PASSED
+
+WcWidthTest > testHangul STARTED
+
+WcWidthTest > testHangul PASSED
+
+WcWidthTest > testSomeWidthOne STARTED
+
+WcWidthTest > testSomeWidthOne PASSED
+
+> Task :terminal-emulator:preReleaseUnitTestBuild UP-TO-DATE
+> Task :terminal-emulator:generateReleaseUnitTestStubRFile
+> Task :terminal-emulator:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :terminal-view:preDebugUnitTestBuild UP-TO-DATE
+> Task :terminal-emulator:javaPreCompileReleaseUnitTest
+> Task :terminal-view:generateDebugUnitTestStubRFile
+
+> Task :terminal-emulator:compileReleaseUnitTestJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :terminal-emulator:testReleaseUnitTest
+
+ApcTest > testApcConsumed STARTED
+
+ApcTest > testApcConsumed PASSED
+
+ByteQueueTest > testCompleteWrites STARTED
+
+ByteQueueTest > testCompleteWrites PASSED
+
+ByteQueueTest > testWriteNotesClosing STARTED
+
+ByteQueueTest > testWriteNotesClosing PASSED
+
+ByteQueueTest > testReadNonBlocking STARTED
+
+ByteQueueTest > testReadNonBlocking PASSED
+
+ByteQueueTest > testQueueWraparound STARTED
+
+ByteQueueTest > testQueueWraparound PASSED
+
+ControlSequenceIntroducerTest > testManyParameters STARTED
+
+ControlSequenceIntroducerTest > testManyParameters PASSED
+
+ControlSequenceIntroducerTest > testCsi3J STARTED
+
+ControlSequenceIntroducerTest > testCsi3J PASSED
+
+ControlSequenceIntroducerTest > testCsiSGRParameters STARTED
+
+ControlSequenceIntroducerTest > testCsiSGRParameters PASSED
+
+ControlSequenceIntroducerTest > testCsiS STARTED
+
+ControlSequenceIntroducerTest > testCsiS PASSED
+
+ControlSequenceIntroducerTest > testCsiT STARTED
+
+ControlSequenceIntroducerTest > testCsiT PASSED
+
+ControlSequenceIntroducerTest > testCsiX STARTED
+
+ControlSequenceIntroducerTest > testCsiX PASSED
+
+ControlSequenceIntroducerTest > testUnderlineVariants STARTED
+
+ControlSequenceIntroducerTest > testUnderlineVariants PASSED
+
+ControlSequenceIntroducerTest > testReportPixelSize STARTED
+
+ControlSequenceIntroducerTest > testReportPixelSize PASSED
+
+ControlSequenceIntroducerTest > testRepeat STARTED
+
+ControlSequenceIntroducerTest > testRepeat PASSED
+
+CursorAndScreenTest > testReportCursorPosition STARTED
+
+CursorAndScreenTest > testReportCursorPosition PASSED
+
+CursorAndScreenTest > testDeleteCharacters STARTED
+
+CursorAndScreenTest > testDeleteCharacters PASSED
+
+CursorAndScreenTest > testCursorBack STARTED
+
+CursorAndScreenTest > testCursorBack PASSED
+
+CursorAndScreenTest > testCursorDown STARTED
+
+CursorAndScreenTest > testCursorDown PASSED
+
+CursorAndScreenTest > testDeleteLinesKeepsStyles STARTED
+
+CursorAndScreenTest > testDeleteLinesKeepsStyles PASSED
+
+CursorAndScreenTest > testCursorForward STARTED
+
+CursorAndScreenTest > testCursorForward PASSED
+
+CursorAndScreenTest > testInsertMode STARTED
+
+CursorAndScreenTest > testInsertMode PASSED
+
+CursorAndScreenTest > testCursorSaveRestoreTextStyle STARTED
+
+CursorAndScreenTest > testCursorSaveRestoreTextStyle PASSED
+
+CursorAndScreenTest > testClearingOfAutowrap STARTED
+
+CursorAndScreenTest > testClearingOfAutowrap PASSED
+
+CursorAndScreenTest > testCursorUp STARTED
+
+CursorAndScreenTest > testCursorUp PASSED
+
+CursorAndScreenTest > testCursorSaveRestoreLocation STARTED
+
+CursorAndScreenTest > testCursorSaveRestoreLocation PASSED
+
+CursorAndScreenTest > testCursorHorizontalPositionAbsolute STARTED
+
+CursorAndScreenTest > testCursorHorizontalPositionAbsolute PASSED
+
+CursorAndScreenTest > testBackspaceAcrossWrappedLines STARTED
+
+CursorAndScreenTest > testBackspaceAcrossWrappedLines PASSED
+
+DecSetTest > testWrapAroundMode STARTED
+
+DecSetTest > testWrapAroundMode PASSED
+
+DecSetTest > testEnableDisableCursor STARTED
+
+DecSetTest > testEnableDisableCursor PASSED
+
+DecSetTest > testBracketedPasteMode STARTED
+
+DecSetTest > testBracketedPasteMode PASSED
+
+DeviceControlStringTest > testReportColorsAndName STARTED
+
+DeviceControlStringTest > testReportColorsAndName PASSED
+
+DeviceControlStringTest > testReallyLongDeviceControlString STARTED
+
+DeviceControlStringTest > testReallyLongDeviceControlString PASSED
+
+DeviceControlStringTest > testReportKeys STARTED
+
+DeviceControlStringTest > testReportKeys PASSED
+
+HistoryTest > testHistory STARTED
+
+HistoryTest > testHistory PASSED
+
+HistoryTest > testHistoryWithScrollRegion STARTED
+
+HistoryTest > testHistoryWithScrollRegion PASSED
+
+KeyHandlerTest > testTermCaps STARTED
+
+KeyHandlerTest > testTermCaps PASSED
+
+KeyHandlerTest > testKeyCodes STARTED
+
+KeyHandlerTest > testKeyCodes PASSED
+
+OperatingSystemControlTest > testSettingDynamicColors STARTED
+
+OperatingSystemControlTest > testSettingDynamicColors PASSED
+
+OperatingSystemControlTest > testReportSpecialColors STARTED
+
+OperatingSystemControlTest > testReportSpecialColors PASSED
+
+OperatingSystemControlTest > testResettingTerminalResetsColor STARTED
+
+OperatingSystemControlTest > testResettingTerminalResetsColor PASSED
+
+OperatingSystemControlTest > testTitleStack STARTED
+
+OperatingSystemControlTest > testTitleStack PASSED
+
+OperatingSystemControlTest > testResetColor STARTED
+
+OperatingSystemControlTest > testResetColor PASSED
+
+OperatingSystemControlTest > testSetColor STARTED
+
+OperatingSystemControlTest > testSetColor PASSED
+
+OperatingSystemControlTest > testSetTitle STARTED
+
+OperatingSystemControlTest > testSetTitle PASSED
+
+RectangularAreasTest > testSelectiveEraseInDisplay STARTED
+
+RectangularAreasTest > testSelectiveEraseInDisplay PASSED
+
+RectangularAreasTest > testSelectiveEraseInLine STARTED
+
+RectangularAreasTest > testSelectiveEraseInLine PASSED
+
+RectangularAreasTest > testRectangularCopy STARTED
+
+RectangularAreasTest > testRectangularCopy PASSED
+
+RectangularAreasTest > testSelectiveEraseInRectangle STARTED
+
+RectangularAreasTest > testSelectiveEraseInRectangle PASSED
+
+RectangularAreasTest > testChangeAttributesInRectangularArea STARTED
+
+RectangularAreasTest > testChangeAttributesInRectangularArea PASSED
+
+RectangularAreasTest > testReverseAttributesInRectangularArea STARTED
+
+RectangularAreasTest > testReverseAttributesInRectangularArea PASSED
+
+RectangularAreasTest > testEraseRectangularArea STARTED
+
+RectangularAreasTest > testEraseRectangularArea PASSED
+
+RectangularAreasTest > testFillRectangularArea STARTED
+
+RectangularAreasTest > testFillRectangularArea PASSED
+
+ResizeTest > testResizeWhenInAltBuffer STARTED
+
+ResizeTest > testResizeWhenInAltBuffer PASSED
+
+ResizeTest > testVerticalResize STARTED
+
+ResizeTest > testVerticalResize PASSED
+
+ResizeTest > testResizeWithWideChars STARTED
+
+ResizeTest > testResizeWithWideChars PASSED
+
+ResizeTest > testResizeWithMoreWideChars STARTED
+
+ResizeTest > testResizeWithMoreWideChars PASSED
+
+ResizeTest > testShrinkingInAltBuffer STARTED
+
+ResizeTest > testShrinkingInAltBuffer PASSED
+
+ResizeTest > testResizeWithLineWrappingContinuing STARTED
+
+ResizeTest > testResizeWithLineWrappingContinuing PASSED
+
+ResizeTest > testResizeWhenHasHistory STARTED
+
+ResizeTest > testResizeWhenHasHistory PASSED
+
+ResizeTest > testResizeAfterHistoryWraparound STARTED
+
+ResizeTest > testResizeAfterHistoryWraparound PASSED
+
+ResizeTest > testCursorPositionWhenShrinking STARTED
+
+ResizeTest > testCursorPositionWhenShrinking PASSED
+
+ResizeTest > testHorizontalResize STARTED
+
+ResizeTest > testHorizontalResize PASSED
+
+ResizeTest > testResizeWithCombiningCharInLastColumn STARTED
+
+ResizeTest > testResizeWithCombiningCharInLastColumn PASSED
+
+ResizeTest > testResizeAfterNewlineWhenInAltBuffer STARTED
+
+ResizeTest > testResizeAfterNewlineWhenInAltBuffer PASSED
+
+ResizeTest > testLineWrap STARTED
+
+ResizeTest > testLineWrap PASSED
+
+ScreenBufferTest > testGetSelectedText STARTED
+
+ScreenBufferTest > testGetSelectedText PASSED
+
+ScreenBufferTest > testGetSelectedTextJoinFullLines STARTED
+
+ScreenBufferTest > testGetSelectedTextJoinFullLines PASSED
+
+ScreenBufferTest > testBlockSet STARTED
+
+ScreenBufferTest > testBlockSet PASSED
+
+ScreenBufferTest > testGetWordAtLocation STARTED
+
+ScreenBufferTest > testGetWordAtLocation PASSED
+
+ScreenBufferTest > testBasics STARTED
+
+ScreenBufferTest > testBasics PASSED
+
+ScrollRegionTest > testScrollRegionResetWithOriginMode STARTED
+
+ScrollRegionTest > testScrollRegionResetWithOriginMode PASSED
+
+ScrollRegionTest > testScrollRegionTop STARTED
+
+ScrollRegionTest > testScrollRegionTop PASSED
+
+ScrollRegionTest > testScrollRegionRight STARTED
+
+ScrollRegionTest > testScrollRegionRight PASSED
+
+ScrollRegionTest > testScrollRegionOnAllSides STARTED
+
+ScrollRegionTest > testScrollRegionOnAllSides PASSED
+
+ScrollRegionTest > testBackwardIndex STARTED
+
+ScrollRegionTest > testBackwardIndex PASSED
+
+ScrollRegionTest > testScrollRegionLeft STARTED
+
+ScrollRegionTest > testScrollRegionLeft PASSED
+
+ScrollRegionTest > testScrollRegionBottom STARTED
+
+ScrollRegionTest > testScrollRegionBottom PASSED
+
+ScrollRegionTest > testNELRespectsLeftMargin STARTED
+
+ScrollRegionTest > testNELRespectsLeftMargin PASSED
+
+ScrollRegionTest > testSdRespectsLeftMargin STARTED
+
+ScrollRegionTest > testSdRespectsLeftMargin PASSED
+
+ScrollRegionTest > testScrollDownBelowScrollRegion STARTED
+
+ScrollRegionTest > testScrollDownBelowScrollRegion PASSED
+
+ScrollRegionTest > testForwardIndex STARTED
+
+ScrollRegionTest > testForwardIndex PASSED
+
+ScrollRegionTest > testScrollRegionDoesNotLimitCursorMovement STARTED
+
+ScrollRegionTest > testScrollRegionDoesNotLimitCursorMovement PASSED
+
+ScrollRegionTest > testRiRespectsLeftMargin STARTED
+
+ScrollRegionTest > testRiRespectsLeftMargin PASSED
+
+ScrollRegionTest > testScrollDownWithScrollRegion STARTED
+
+ScrollRegionTest > testScrollDownWithScrollRegion PASSED
+
+ScrollRegionTest > testClearingWhenScrollingWithMargins STARTED
+
+ScrollRegionTest > testClearingWhenScrollingWithMargins PASSED
+
+ScrollRegionTest > testDECCOLMResetsScrollMargin STARTED
+
+ScrollRegionTest > testDECCOLMResetsScrollMargin PASSED
+
+ScrollRegionTest > testScrollOutsideVerticalRegion STARTED
+
+ScrollRegionTest > testScrollOutsideVerticalRegion PASSED
+
+TerminalRowTest > testAscii STARTED
+
+TerminalRowTest > testAscii PASSED
+
+TerminalRowTest > testSurrogateCharsWithNormalDisplayWidth STARTED
+
+TerminalRowTest > testSurrogateCharsWithNormalDisplayWidth PASSED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidthOverlapping STARTED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidthOverlapping PASSED
+
+TerminalRowTest > testDoubleWidthSurrogage STARTED
+
+TerminalRowTest > testDoubleWidthSurrogage PASSED
+
+TerminalRowTest > testUnicode STARTED
+
+TerminalRowTest > testUnicode PASSED
+
+TerminalRowTest > testReplacementChar STARTED
+
+TerminalRowTest > testReplacementChar PASSED
+
+TerminalRowTest > testSimpleDiaresis STARTED
+
+TerminalRowTest > testSimpleDiaresis PASSED
+
+TerminalRowTest > testInsertWideAtLastColumn STARTED
+
+TerminalRowTest > testInsertWideAtLastColumn PASSED
+
+TerminalRowTest > testCrashATE145 STARTED
+
+TerminalRowTest > testCrashATE145 PASSED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithSelf STARTED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithSelf PASSED
+
+TerminalRowTest > testNormalization STARTED
+
+TerminalRowTest > testNormalization PASSED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidth STARTED
+
+TerminalRowTest > testNormalCharsWithDoubleDisplayWidth PASSED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithNormalDisplayWidth STARTED
+
+TerminalRowTest > testOverwritingDoubleDisplayWidthWithNormalDisplayWidth PASSED
+
+TerminalRowTest > testOneColumn STARTED
+
+TerminalRowTest > testOneColumn PASSED
+
+TerminalRowTest > testStaticConstants STARTED
+
+TerminalRowTest > testStaticConstants PASSED
+
+TerminalRowTest > testDoubleWidth STARTED
+
+TerminalRowTest > testDoubleWidth PASSED
+
+TerminalTest > testSoftTerminalReset STARTED
+
+TerminalTest > testSoftTerminalReset PASSED
+
+TerminalTest > testScrollDownInAltBuffer STARTED
+
+TerminalTest > testScrollDownInAltBuffer PASSED
+
+TerminalTest > testParseColor STARTED
+
+TerminalTest > testParseColor PASSED
+
+TerminalTest > testBel STARTED
+
+TerminalTest > testBel PASSED
+
+TerminalTest > testTab STARTED
+
+TerminalTest > testTab PASSED
+
+TerminalTest > testPaste STARTED
+
+TerminalTest > testPaste PASSED
+
+TerminalTest > testSetCursorStyle STARTED
+
+TerminalTest > testSetCursorStyle PASSED
+
+TerminalTest > testBackgroundColorErase STARTED
+
+TerminalTest > testBackgroundColorErase PASSED
+
+TerminalTest > testSelectGraphics STARTED
+
+TerminalTest > testSelectGraphics PASSED
+
+TerminalTest > testDeviceStatusReport STARTED
+
+TerminalTest > testDeviceStatusReport PASSED
+
+TerminalTest > testMouseClick STARTED
+
+TerminalTest > testMouseClick PASSED
+
+TerminalTest > testNormalization STARTED
+
+TerminalTest > testNormalization PASSED
+
+TerminalTest > testAutomargins STARTED
+
+TerminalTest > testAutomargins PASSED
+
+TerminalTest > testLineDrawing STARTED
+
+TerminalTest > testLineDrawing PASSED
+
+TerminalTest > testScreen STARTED
+
+TerminalTest > testScreen PASSED
+
+TerminalTest > testCursorPositioning STARTED
+
+TerminalTest > testCursorPositioning PASSED
+
+TerminalTest > testReportTerminalSize STARTED
+
+TerminalTest > testReportTerminalSize PASSED
+
+TextStyleTest > testEncodingSingle STARTED
+
+TextStyleTest > testEncodingSingle PASSED
+
+TextStyleTest > testEncodingCombinations STARTED
+
+TextStyleTest > testEncodingCombinations PASSED
+
+TextStyleTest > testEncodingProtected STARTED
+
+TextStyleTest > testEncodingProtected PASSED
+
+TextStyleTest > testEncodingStrikeThrough STARTED
+
+TextStyleTest > testEncodingStrikeThrough PASSED
+
+TextStyleTest > testEncoding24Bit STARTED
+
+TextStyleTest > testEncoding24Bit PASSED
+
+UnicodeInputTest > testWideCharacterDeletion STARTED
+
+UnicodeInputTest > testWideCharacterDeletion PASSED
+
+UnicodeInputTest > testUnassignedCodePoint STARTED
+
+UnicodeInputTest > testUnassignedCodePoint PASSED
+
+UnicodeInputTest > testOverlongUtf8Encoding STARTED
+
+UnicodeInputTest > testOverlongUtf8Encoding PASSED
+
+UnicodeInputTest > testStuff STARTED
+
+UnicodeInputTest > testStuff PASSED
+
+UnicodeInputTest > testIllFormedUtf8SuccessorByteNotConsumed STARTED
+
+UnicodeInputTest > testIllFormedUtf8SuccessorByteNotConsumed PASSED
+
+UnicodeInputTest > testWideCharacterWithoutWrapping STARTED
+
+UnicodeInputTest > testWideCharacterWithoutWrapping PASSED
+
+UnicodeInputTest > testWideCharOverwriting STARTED
+
+UnicodeInputTest > testWideCharOverwriting PASSED
+
+UnicodeInputTest > testCombiningCharacterInFirstColumn STARTED
+
+UnicodeInputTest > testCombiningCharacterInFirstColumn PASSED
+
+UnicodeInputTest > testSimpleCombining STARTED
+
+UnicodeInputTest > testSimpleCombining PASSED
+
+UnicodeInputTest > testCombiningCharacterInLastColumn STARTED
+
+UnicodeInputTest > testCombiningCharacterInLastColumn PASSED
+
+UnicodeInputTest > testWideCharacterInLastColumn STARTED
+
+UnicodeInputTest > testWideCharacterInLastColumn PASSED
+
+WcWidthTest > testPrintableAscii STARTED
+
+WcWidthTest > testPrintableAscii PASSED
+
+WcWidthTest > testSomeWide STARTED
+
+WcWidthTest > testSomeWide PASSED
+
+WcWidthTest > testSomeNonWide STARTED
+
+WcWidthTest > testSomeNonWide PASSED
+
+WcWidthTest > testCombining STARTED
+
+WcWidthTest > testCombining PASSED
+
+WcWidthTest > testSofthyphen STARTED
+
+WcWidthTest > testSofthyphen PASSED
+
+WcWidthTest > testWordJoiner STARTED
+
+WcWidthTest > testWordJoiner PASSED
+
+WcWidthTest > testEmojis STARTED
+
+WcWidthTest > testEmojis PASSED
+
+WcWidthTest > testHangul STARTED
+
+WcWidthTest > testHangul PASSED
+
+WcWidthTest > testSomeWidthOne STARTED
+
+WcWidthTest > testSomeWidthOne PASSED
+
+> Task :terminal-emulator:test
+> Task :terminal-view:processDebugUnitTestJavaRes NO-SOURCE
+> Task :terminal-view:javaPreCompileDebugUnitTest
+> Task :terminal-view:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :terminal-view:testDebugUnitTest NO-SOURCE
+> Task :terminal-view:preReleaseUnitTestBuild UP-TO-DATE
+> Task :terminal-view:generateReleaseUnitTestStubRFile
+> Task :terminal-view:javaPreCompileReleaseUnitTest
+> Task :terminal-view:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :terminal-view:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :terminal-view:testReleaseUnitTest NO-SOURCE
+> Task :terminal-view:test UP-TO-DATE
+> Task :termux-shared:preDebugUnitTestBuild UP-TO-DATE
+> Task :termux-shared:processDebugUnitTestJavaRes NO-SOURCE
+> Task :termux-shared:preReleaseUnitTestBuild UP-TO-DATE
+> Task :termux-shared:javaPreCompileDebugUnitTest
+> Task :termux-shared:javaPreCompileReleaseUnitTest
+> Task :termux-shared:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :termux-shared:generateDebugUnitTestStubRFile
+> Task :termux-shared:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :termux-shared:testDebugUnitTest NO-SOURCE
+> Task :termux-shared:generateReleaseUnitTestStubRFile
+> Task :termux-shared:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :termux-shared:testReleaseUnitTest NO-SOURCE
+> Task :termux-shared:test UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///app/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 4s
+169 actionable tasks: 169 executed
