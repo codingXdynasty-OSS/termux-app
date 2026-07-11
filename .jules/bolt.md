@@ -1,0 +1,3 @@
+## 2024-05-24 - WcWidth Fast Path
+**Learning:** Terminal rendering operations process characters sequentially; basic printable ASCII characters (ucs >= 32 and ucs <= 126) constitute the vast majority of processed text, making early fast paths for this range a highly effective performance pattern.
+**Action:** Add fast paths early in loops or processing functions for the most common text characters to avoid multiple conditional checks and binary searches.
