@@ -1,0 +1,4 @@
+## 2024-05-23 - Path Traversal Vulnerability via `startsWith()`
+**Vulnerability:** A path traversal vulnerability exists when validating if a file path is within a designated directory using `String.startsWith()`. For example, `path.startsWith("/dir")` incorrectly allows access to `/dir_fake` because they share the same string prefix, bypassing directory containment checks.
+**Learning:** Checking directory containment using `String.startsWith()` is an insecure anti-pattern. Siblings directories with the same prefix will incorrectly pass the validation, leading to path traversal.
+**Prevention:** Always use secure path validation methods like `FileUtils.isPathInDirPath(path, dirPath, false)` which normalizes paths and properly checks directory boundaries rather than relying on simple string prefixes.
