@@ -1,0 +1,4 @@
+## 2024-05-15 - Path Traversal via String.startsWith()
+**Vulnerability:** Insecure validation of directory containment using String.startsWith(), which incorrectly matches sibling directories with the same prefix.
+**Learning:** String.startsWith() is an anti-pattern for path traversal checks. For example, validating that a path starts with '/data/data/com.termux/files' would improperly allow access to '/data/data/com.termux/files_fake'.
+**Prevention:** Always use com.termux.shared.file.FileUtils.isPathInDirPath() to securely validate directory containment and avoid matching sibling directories.
