@@ -1,0 +1,3 @@
+## 2024-05-23 - [Printable ASCII Fast Path]
+**Learning:** Termux terminal rendering operations process characters sequentially; basic printable ASCII characters (ucs >= 32 and ucs <= 126) constitute the vast majority of processed text, making early fast paths for this range a highly effective performance pattern.
+**Action:** Add early returns for printable ASCII ranges in frequently called methods like `WcWidth.width()` and `TerminalRow.setChar()` to bypass complex checks for combining or wide characters.

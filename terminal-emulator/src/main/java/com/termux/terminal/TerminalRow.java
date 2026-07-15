@@ -155,6 +155,12 @@ public final class TerminalRow {
 
         mStyle[columnToSet] = style;
 
+        // Fast path for printable ASCII characters when we don't have any chars with width != 1
+        if (!mHasNonOneWidthOrSurrogateChars && codePoint >= 32 && codePoint <= 126) {
+            mText[columnToSet] = (char) codePoint;
+            return;
+        }
+
         final int newCodePointDisplayWidth = WcWidth.width(codePoint);
 
         // Fast path when we don't have any chars with width != 1
