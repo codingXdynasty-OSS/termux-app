@@ -1,0 +1,4 @@
+## 2024-05-24 - Path Traversal bypass via startsWith
+**Vulnerability:** Validating directory containment using `String.startsWith()` in `TermuxOpenReceiver.java` incorrectly matches sibling directories with the same prefix (e.g., `/dir_fake` passes the check for `/dir`).
+**Learning:** Using `startsWith` without appending a trailing slash `/` to the target directory creates a path traversal vulnerability by matching unauthorized sibling directories.
+**Prevention:** Always use `FileUtils.isPathInDirPath(path, dirPath, ensureUnder)` for secure path boundary validation instead of manual `startsWith()` checks.
