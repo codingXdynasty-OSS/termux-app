@@ -1,0 +1,3 @@
+## 2024-05-24 - Terminal Emulation ASCII Fast Path
+**Learning:** Basic printable ASCII characters (ucs >= 32 and ucs <= 126) constitute the vast majority of processed text in terminal rendering operations like `WcWidth`. Despite internal fast checks in binary search tables, bypassing method calls and complex compound conditions with an early fast path for this range provides a significant performance gain due to sequential processing.
+**Action:** Always add an early fast path for standard printable ASCII when processing character streams sequentially to skip complex conditional logic and method call overhead.
