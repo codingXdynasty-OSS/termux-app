@@ -1,0 +1,3 @@
+## 2024-05-24 - Fast path for printable ASCII characters in terminal rendering
+**Learning:** Termux terminal rendering operations process characters sequentially. Basic printable ASCII characters (ucs >= 32 and ucs <= 126) constitute the vast majority of processed text, making early fast paths for this range a highly effective performance pattern. Skipping multiple branches and lookups for these common characters yields measurable performance gains.
+**Action:** When working with sequentially processed text, always look for opportunities to add an early fast path for the most common ranges (e.g., printable ASCII) before evaluating slower, more complex branches.
