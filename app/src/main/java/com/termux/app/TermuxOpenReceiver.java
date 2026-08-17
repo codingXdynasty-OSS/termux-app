@@ -20,6 +20,7 @@ import com.termux.shared.net.uri.UriUtils;
 import com.termux.shared.logger.Logger;
 import com.termux.shared.net.uri.UriScheme;
 import com.termux.shared.termux.TermuxConstants;
+import com.termux.shared.file.FileUtils;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -206,7 +207,8 @@ public class TermuxOpenReceiver extends BroadcastReceiver {
                 Logger.logDebug(LOG_TAG, "Open file request received from " + callingPackageName + " for \"" + path + "\" with mode \"" + mode + "\"");
                 String storagePath = Environment.getExternalStorageDirectory().getCanonicalPath();
                 // See https://support.google.com/faqs/answer/7496913:
-                if (!(path.startsWith(TermuxConstants.TERMUX_FILES_DIR_PATH) || path.startsWith(storagePath))) {
+                if (!( (path.equals(TermuxConstants.TERMUX_FILES_DIR_PATH) || FileUtils.isPathInDirPath(path, TermuxConstants.TERMUX_FILES_DIR_PATH, true)) ||
+                       (path.equals(storagePath) || FileUtils.isPathInDirPath(path, storagePath, true)) )) {
                     throw new IllegalArgumentException("Invalid path: " + path);
                 }
 
