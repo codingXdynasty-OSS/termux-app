@@ -1,0 +1,4 @@
+## YYYY-MM-DD - Path Traversal via String.startsWith()
+**Vulnerability:** Path traversal risk when using `String.startsWith()` to check if a file path is inside a directory. Sibling directories with the same prefix (e.g. `/home_fake` vs `/home`) will bypass the check.
+**Learning:** Checking directory containment using `startsWith` is insecure. The `canonicalPath` method resolves symlinks but doesn't solve the prefix matching flaw.
+**Prevention:** Always use `FileUtils.isPathInDirPath(path, dirPath, true)` for secure path containment validation. To handle exact directory matches, combine it with `path.equals(dirPath)`.
