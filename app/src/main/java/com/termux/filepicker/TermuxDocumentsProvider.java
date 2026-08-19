@@ -12,6 +12,7 @@ import android.provider.DocumentsProvider;
 import android.webkit.MimeTypeMap;
 
 import com.termux.R;
+import com.termux.shared.file.FileUtils;
 import com.termux.shared.termux.TermuxConstants;
 
 import java.io.File;
@@ -171,7 +172,11 @@ public class TermuxDocumentsProvider extends DocumentsProvider {
             // through the whole SD card).
             boolean isInsideHome;
             try {
-                isInsideHome = file.getCanonicalPath().startsWith(TermuxConstants.TERMUX_HOME_DIR_PATH);
+                String canonicalPath = file.getCanonicalPath();
+                // SECURITY: Prevent path traversal by securely validating directory containment
+                // instead of insecure String.startsWith()
+                isInsideHome = canonicalPath.equals(TermuxConstants.TERMUX_HOME_DIR_PATH) ||
+                               FileUtils.isPathInDirPath(canonicalPath, TermuxConstants.TERMUX_HOME_DIR_PATH, true);
             } catch (IOException e) {
                 isInsideHome = true;
             }
