@@ -1,0 +1,4 @@
+## 2026-08-20 - Fix Path Traversal in TermuxDocumentsProvider
+**Vulnerability:** Validating directory containment using `String.startsWith()` in `TermuxDocumentsProvider.java` creates a path traversal vulnerability because it incorrectly matches sibling directories with the same prefix (e.g., `/dir_fake` passes the check for `/dir`).
+**Learning:** `String.startsWith()` is an insecure anti-pattern for path containment validation. The Termux codebase provides `com.termux.shared.file.FileUtils.isPathInDirPath()` to perform secure validation.
+**Prevention:** Always use `FileUtils.isPathInDirPath(path, dirPath, ensureUnder)` for secure path validation. To securely validate that a path is within OR exactly equal to a directory, use `path.equals(dirPath) || FileUtils.isPathInDirPath(path, dirPath, true)`.
