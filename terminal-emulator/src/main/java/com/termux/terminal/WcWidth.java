@@ -512,6 +512,11 @@ public final class WcWidth {
 
     /** Return the terminal display width of a code point: 0, 1 || 2. */
     public static int width(int ucs) {
+        // Fast path for printable ASCII characters
+        if (ucs >= 32 && ucs <= 126) {
+            return 1;
+        }
+
         if (ucs == 0 ||
             ucs == 0x034F ||
             (0x200B <= ucs && ucs <= 0x200F) ||
