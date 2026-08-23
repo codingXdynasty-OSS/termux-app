@@ -1,0 +1,4 @@
+## 2025-01-20 - [Path Traversal via String.startsWith()]
+**Vulnerability:** Path traversal vulnerability due to verifying path constraints using `String.startsWith()` instead of checking actual path segments.
+**Learning:** Checking if a path is inside a directory by using `startsWith()` (e.g. `path.startsWith(dir)`) is insecure. It matches unintended sibling directories with the same prefix (e.g. `/home_fake` matches `/home`).
+**Prevention:** Always use safe path checking utilities like `FileUtils.isPathInDirPath()` which handle path segments properly, or perform exact path equality checks, rather than basic string prefix matching.
