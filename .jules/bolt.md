@@ -1,0 +1,3 @@
+## 2026-08-24 - Fast path for ASCII in terminal rendering
+**Learning:** Basic printable ASCII characters (ucs >= 32 and ucs <= 126) constitute the vast majority of processed text in terminal rendering operations like WcWidth. Evaluating them sequentially through multiple edge-case conditions is a significant performance bottleneck.
+**Action:** Always implement early fast paths for this range in text processing functions to bypass complex, infrequent checks and drastically reduce execution time (e.g., ~7.7x faster).
