@@ -1,0 +1,3 @@
+## 2026-08-25 - Restored native touch ripple and keyboard focus on Settings button
+**Learning:** Termux UI custom layout components (e.g., interactive ImageButtons) sometimes lack default interaction feedback due to explicitly setting `android:background="@null"`. This removes visual feedback on tap and makes the element invisible to keyboard focus indicators, harming accessibility.
+**Action:** Replace `android:background="@null"` with `?android:attr/selectableItemBackgroundBorderless` (or `?android:attr/selectableItemBackground`) on interactive UI components to restore native touch ripple and keyboard focus visibility, which are compatible with the project's minimum SDK 21.
